@@ -1,0 +1,50 @@
+{
+  "name": "dsh-ask-first",
+  "version": "2.0.1",
+  "private": true,
+  "description": "先问再做：只把真正影响做法的疑问直接用 DSH 原生提问卡问你；得到回答后直接继续，没有理解清单、确认单或批准步骤。",
+  "license": "MIT",
+  "author": "听雨",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check test/host-integration.test.mjs && node --check test/client-smoke.test.mjs",
+    "test": "node --test test/host-integration.test.mjs test/client-smoke.test.mjs",
+    "prepack": "npm run check && npm test"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "docs"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  }
+}

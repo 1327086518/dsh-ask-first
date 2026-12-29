@@ -1,0 +1,4 @@
+- insert:
+    - id: ask-first
+      name: dsh-ask-first
+      config: {}
